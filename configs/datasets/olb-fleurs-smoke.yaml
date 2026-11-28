@@ -1,0 +1,19 @@
+# EU smoke set: FLEURS de/fr/es from the Open ASR Leaderboard packaging (CC-BY-4.0),
+# 50 distinct sentences per language, stratified by duration, clean + Twilio-EU phone audio.
+name: olb-fleurs-smoke
+source: hf_parquet
+hf:
+  repo: nithinraok/asr-leaderboard-datasets
+  revision: c2cf5594260a64f337950298914c7e41f0ea70dc
+  files:
+    - {path: data/fleurs/de_test.parquet, lang: de, prefix: fleurs-de-}
+    - {path: data/fleurs/fr_test.parquet, lang: fr, prefix: fleurs-fr-}
+    - {path: data/fleurs/es_test.parquet, lang: es, prefix: fleurs-es-}
+fields: {id: file_name, audio: audio, reference: text, duration: duration}
+sample: {n: 50, seed: 7, max_duration_s: 20, unique_text: true}
+conditions: [native, twilio-eu]
+split: public
+reference_origin: human            # FLEURS transcripts are human-written source sentences
+reviewed: false
+stop_secs: 0.2
+extra_pad_s: 0.5

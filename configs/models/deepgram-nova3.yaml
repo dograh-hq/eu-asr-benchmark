@@ -1,0 +1,10 @@
+# Production baseline: Deepgram via Pipecat's DeepgramSTTService defaults (Pipecat 1.15).
+mode: streaming
+adapter: deepgram_ws
+provider: Deepgram
+url: wss://api.deepgram.com/v1/listen
+api_key_env: DEEPGRAM_API_KEY
+params: {model: nova-3-general, language: en}   # rest = PIPECAT_DEFAULTS in deepgram_ws.py
+hosting: hosted
+price: {unit: per_hour, usd: 0.46, source: "https://deepgram.com/pricing (PAYG monolingual streaming)", checked: 2026-11-02}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

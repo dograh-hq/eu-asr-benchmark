@@ -1,0 +1,24 @@
+# AssemblyAI Universal-3.6 Pro Realtime through Pipecat's AssemblyAISTTService (v3 streaming).
+# Formatting: Pipecat defaults (formatted_finals true, format_turns true: punctuated, cased
+# turns; continuous_partials true; no speaker labels).
+# Endpoint: vad_force_turn_endpoint True (Pipecat default) -> ForceEndpoint on
+# VADUserStoppedSpeakingFrame -> forced_endpoint: true.
+# EU: wss://streaming.eu.assemblyai.com/v3/ws (coverage-closed.md).
+# Language: U3 Pro takes language_codes; a one-element list pins the language.
+mode: streaming
+adapter: pipecat_service
+service: pipecat.services.assemblyai.stt.AssemblyAISTTService
+provider: AssemblyAI
+url: wss://streaming.eu.assemblyai.com/v3/ws
+region: eu
+netcheck_also: [wss://streaming.assemblyai.com/v3/ws]
+init: {api_endpoint_base_url: "wss://streaming.eu.assemblyai.com/v3/ws"}
+api_key_env: ASSEMBLYAI_API_KEY
+params: {model: universal-3-6-pro}
+language_param: language_codes
+forced_endpoint: true
+# Y for de fr es it pt nl en da sv no fi ro; N for pl cs hu el (coverage-closed.md, 32 langs).
+languages: {de: [de], fr: [fr], es: [es], it: [it], pt: [pt], nl: [nl], en: [en], da: [da], sv: [sv], "no": ["no"], fi: [fi], ro: [ro]}
+hosting: hosted
+price: {unit: per_minute, usd: 0.0075, source: "https://www.assemblyai.com/pricing (Universal-3.6 Pro Realtime $0.45/hr; billed on session time; EU same price)", checked: 2026-11-10}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

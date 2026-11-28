@@ -1,0 +1,24 @@
+# ElevenLabs Scribe v2 Realtime through Pipecat's ElevenLabsRealtimeSTTService.
+# Formatting: Pipecat defaults (model scribe_v2_realtime; punctuated, cased output; no timestamps,
+# no language detection, no keyterms, no diarization).
+# Endpoint: commit_strategy MANUAL (Pipecat default) -> a commit on VADUserStoppedSpeakingFrame
+# -> forced_endpoint: true.
+# Region: GLOBAL host. The EU host api.eu.residency.elevenlabs.io is documented but Enterprise-only
+# and needs Zero Retention Mode (coverage-closed.md). With that contract, set
+# init.base_url: api.eu.residency.elevenlabs.io and region: eu.
+mode: streaming
+adapter: pipecat_service
+service: pipecat.services.elevenlabs.stt.ElevenLabsRealtimeSTTService
+provider: ElevenLabs
+url: wss://api.elevenlabs.io/v1/speech-to-text/realtime
+region: global
+netcheck_also: [wss://api.eu.residency.elevenlabs.io/v1/speech-to-text/realtime]
+init: {base_url: api.elevenlabs.io}
+api_key_env: ELEVENLABS_API_KEY
+params: {model: scribe_v2_realtime}
+forced_endpoint: true
+# All 16 Y. Pipecat maps to ISO 639-3 (de -> deu, pt -> por).
+languages: {de: de, fr: fr, es: es, it: it, pt: pt, nl: nl, pl: pl, en: en, cs: cs, da: da, sv: sv, "no": "no", fi: fi, ro: ro, hu: hu, el: el}
+hosting: hosted
+price: {unit: per_minute, usd: 0.0036667, source: "https://elevenlabs.io/pricing/api (Scribe v2 Realtime $0.22/hour)", checked: 2026-11-17}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

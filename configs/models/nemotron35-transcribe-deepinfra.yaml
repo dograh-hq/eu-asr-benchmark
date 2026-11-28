@@ -1,0 +1,11 @@
+mode: batch
+adapter: openai_batch           # DeepInfra serves it on the OpenAI transcriptions route
+provider: DeepInfra
+base_url: https://api.deepinfra.com/v1/openai
+model: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
+api_key_env: DEEPINFRA_API_KEY
+required_sample_rate: 16000     # 16 kHz mono only: tel8k audio is upsampled for it
+params: {language: en, temperature: 0}
+hosting: hosted
+price: {unit: per_minute, usd: 0.002, source: "https://deepinfra.com/blog/nvidia-nemotron-3-5-transcribe-release", checked: 2026-11-02}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

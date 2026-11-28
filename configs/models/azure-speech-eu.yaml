@@ -1,0 +1,26 @@
+# Azure AI Speech real-time through Pipecat's AzureSTTService (Speech SDK, continuous recognition).
+# Formatting: SDK defaults as Pipecat uses them (display text: punctuated, cased; profanity masked,
+# the SDK default); no diarization.
+# Endpoint: Pipecat sends nothing on VADUserStoppedSpeakingFrame -> forced_endpoint: false;
+# finals come from Azure's segmentation silence timeout (SDK default).
+# Region: swedencentral (EU; Microsoft region table: real-time STT supported). westeurope was
+# refused for this subscription (RequestDisallowedByAzure), 2026-11-24. The key must come from a
+# swedencentral resource. Free F0 = 1 concurrent call and ~5 audio h/month: smoke only;
+# pass 1 and 2 need S0.
+mode: streaming
+adapter: pipecat_service
+service: pipecat.services.azure.stt.AzureSTTService
+provider: Microsoft Azure
+url: wss://swedencentral.stt.speech.microsoft.com     # netcheck only
+region: swedencentral
+init: {region: swedencentral}
+api_key_env: AZURE_SPEECH_API_KEY
+params: {}
+forced_endpoint: false
+# All 16 Y. Locale codes: FLEURS pt is Brazilian -> pt-BR; Norwegian Bokmal -> nb-NO.
+languages: {de: de-DE, fr: fr-FR, es: es-ES, it: it-IT, pt: pt-BR, nl: nl-NL, pl: pl-PL, en: en-US, cs: cs-CZ, da: da-DK, sv: sv-SE, "no": nb-NO, fi: fi-FI, ro: ro-RO, hu: hu-HU, el: el-GR}
+hosting: hosted
+# Price: S1 "Speech To Text" (real-time, standard) 1.00 USD/hour in swedencentral (same as westeurope), pay-as-you-go,
+# from the Azure Retail Prices API (meter "S1 Speech To Text"); commitment tiers are cheaper.
+price: {unit: per_minute, usd: 0.01667, source: "https://prices.azure.com/api/retail/prices (swedencentral, S1 Speech To Text, 1.00 USD/hour)", checked: 2026-11-24}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

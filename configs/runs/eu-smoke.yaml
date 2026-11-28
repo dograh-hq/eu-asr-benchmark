@@ -1,0 +1,22 @@
+# EU smoke (2026-11-23): every vendor with a working key x 6 languages x 5 sentences x
+# clean + Twilio-EU phone audio, one call at a time. Checks each adapter before eu-full.
+# Soniox (needs an EU-project key), Azure and Google Chirp (keys pending) join later.
+# About $1; paid: prints its projection and needs --yes. Import first (free):
+#   uv run asr-bench dataset import configs/datasets/eu-fleurs6.yaml
+name: eu-smoke
+dataset: data/eu-fleurs6
+models:
+  - deepgram-nova3-eu
+  - deepgram-nova3-multi-eu
+  - speechmatics-enhanced-eu
+  - elevenlabs-scribe-v2-rt
+  - gladia-solaria1-eu
+  - aws-transcribe-eu
+  - gemini-live-transcribe
+  - assemblyai-u36pro-rt-eu
+conditions: [native, twilio-eu]
+levels: [1]
+level_overrides: {1: {per_lang: 5}}
+repeats: 1
+max_usd: 2.0
+db: results/eu-smoke.sqlite

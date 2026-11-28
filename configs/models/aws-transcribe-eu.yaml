@@ -1,0 +1,25 @@
+# Amazon Transcribe streaming through Pipecat's AWSTranscribeSTTService.
+# Formatting: Pipecat defaults (partial_results_stability high; Transcribe punctuates and cases by
+# default); no speaker labels.
+# Endpoint: Pipecat sends nothing on VADUserStoppedSpeakingFrame -> forced_endpoint: false.
+# Region: eu-central-1 (Frankfurt). EU endpoints not re-verified (coverage-closed.md).
+# Credentials: AWS_SECRET_ACCESS_KEY is passed as api_key, AWS_ACCESS_KEY_ID as aws_access_key_id.
+mode: streaming
+adapter: pipecat_service
+service: pipecat.services.aws.stt.AWSTranscribeSTTService
+provider: Amazon
+url: https://transcribestreaming.eu-central-1.amazonaws.com:8443     # netcheck only
+region: eu-central-1
+init: {region: eu-central-1}
+api_key_env: AWS_SECRET_ACCESS_KEY
+env_init: {aws_access_key_id: AWS_ACCESS_KEY_ID}
+params: {}
+forced_endpoint: false
+# All 16 Y for streaming (hu is streaming*, unavailable only outside the EU). FLEURS pt -> pt-BR;
+# Pipecat maps nb-NO to Transcribe's no-NO.
+languages: {de: de-DE, fr: fr-FR, es: es-ES, it: it-IT, pt: pt-BR, nl: nl-NL, pl: pl-PL, en: en-US, cs: cs-CZ, da: da-DK, sv: sv-SE, "no": nb-NO, fi: fi-FI, ro: ro-RO, hu: hu-HU, el: el-GR}
+hosting: hosted
+# Price: EUC1-StreamingAudio 0.0001667 USD/second (flat, 0-Inf) in eu-central-1, from the AWS
+# Price List API (publicationDate 2026-09-11).
+price: {unit: per_minute, usd: 0.0100, source: "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/eu-central-1/index.json", checked: 2026-11-10}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

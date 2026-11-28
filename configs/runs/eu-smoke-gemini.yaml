@@ -1,0 +1,12 @@
+# Gemini Live smoke (2026-11-24) after the AI Studio prepaid top-up; same sentences as eu-smoke:
+# 6 languages x 5 x clean + Twilio-EU phone audio, one call at a time. About $0.15 (estimate;
+# token-billed). Paid: needs --yes.
+name: eu-smoke-gemini
+dataset: data/eu-fleurs6
+models: [gemini-live-transcribe]
+conditions: [native, twilio-eu]
+levels: [1]
+level_overrides: {1: {per_lang: 5}}
+repeats: 1
+max_usd: 0.5
+db: results/eu-smoke.sqlite

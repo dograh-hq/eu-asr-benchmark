@@ -1,0 +1,70 @@
+# Semantic-WER judge pricing, used by `score --judge` to project and cap spend.
+# Prices: USD per million tokens. Adaptive-thinking tokens bill as output tokens.
+
+# Judge through the Anthropic Message Batches API at 50% of these prices (decision
+# 2026-11-16). Same model, same requests, same judgments; results within 24 hours per
+# round (the English judge takes 2 to 3 rounds). Override per command: --batch / --no-batch.
+batch_api: true
+
+prices:
+  claude-sonnet-5-5:
+    input: 2.00
+    output: 10.00
+    cache_write: 2.50      # 5-minute cache write = 1.25x input
+    cache_read: 0.10       # Claude Sonnet 5.5 cache reads (was 0.20: the Sonnet 5 price)
+    source: "Claude API pricing table (claude-api skill, cached 2026-11-03)"
+    checked: 2026-11-16
+  claude-haiku-5-5:
+    input: 0.10            # prompts up to 100,000 tokens (judge prompts are far below that)
+    output: 0.50
+    cache_write: 0.125     # 5-minute cache write = 1.25x input
+    cache_read: 0.01       # 0.1x input ("All other models" row; only Fable, Mythos, Opus 5.5, Sonnet 5.5 differ)
+    source: "platform.claude.com/docs/en/about-claude/pricing"
+    checked: 2026-11-21
+
+# Judge model: Claude Sonnet 5.5 for every language.
+# A 2026-11-24 comparison had both models pass every
+# gate, but on 420 smoke transcripts Haiku missed real errors Sonnet found (fr 10.5 vs 13.6%,
+# nl 7.0 vs 9.2% semantic WER) and changed the de/nl vendor order. Measured cost: ~$0.0013 per
+# transcript (batch), ~$27 for the full run. Haiku stays second as a fallback.
+# Earlier ladder: start with Claude Haiku 5.5; a
+# language moves up to Claude Sonnet 5.5 only when Haiku fails that language's judge gate
+# (`asr-bench judge-gate`, 95% / 95% bar on data/judge_gate/<lang>.jsonl). Scoring uses, per
+# language, the first model in the list with a stored gate pass. The gate runs Haiku first and
+# re-runs only the failed languages on Sonnet (--no-escalate stops after Haiku).
+# English keeps the vendored Pipecat judge; only its model changes. English without any gate
+# pass falls back to the last model (Sonnet), the judge Pipecat validated.
+english:
+  models: [claude-sonnet-5-5, claude-haiku-5-5]
+
+# Per judged transcript, until a real run measures it (results/judge-cost.json then wins).
+# GUESS, not measured: one evaluate() call plus a possible tool-result turn at effort=medium.
+estimate_per_item:
+  input_tokens: 1500          # uncached: reference, hypothesis, tool round-trip
+  cache_read_tokens: 16000    # system prompt read from cache, about twice per item
+  output_tokens: 3000         # thinking + tool call + answer
+
+# Multilingual semantic-WER judge (src/asr_bench/judge/multilingual.py). English keeps the
+# vendored Pipecat judge above; every other language goes here, and only after it passes
+# `asr-bench judge-gate --lang <xx>` (results in gate_results_dir; scoring checks them).
+multilingual:
+  provider: anthropic            # anthropic | openai_compatible (then also base_url, api_key_env)
+  models: [claude-sonnet-5-5, claude-haiku-5-5]   # Sonnet first (2026-11-24); each needs a row in prices
+  # Same sampling as the vendored Pipecat judge: adaptive thinking at effort=medium, no
+  # temperature (claude-sonnet-5-5 rejects a non-default one), one judgment per item.
+  temperature: null
+  request_extra:
+    thinking: {type: adaptive, display: summarized}
+    output_config: {effort: medium}
+  max_tokens: 16000              # room for thinking, as in the Pipecat judge
+  parse_retries: 2               # extra attempts after an invalid JSON reply
+  languages: [de, fr, es, it, pt, nl, pl, cs, da, sv, "no", fi, ro, hu, el]
+  gate_results_dir: results/judge-gate
+  # Per judged pair until a gate or scoring pass measures it. GUESS: the system prompt
+  # (~1,100 tokens) is read from the cache (claude-sonnet-5-5 caches prompts from 512
+  # tokens); plus ~150 tokens of pair; ~1,000 output tokens of medium-effort thinking and
+  # a short JSON reply (short pairs think less than Pipecat's long transcripts).
+  estimate_per_item:
+    input_tokens: 150
+    cache_read_tokens: 1100
+    output_tokens: 1000

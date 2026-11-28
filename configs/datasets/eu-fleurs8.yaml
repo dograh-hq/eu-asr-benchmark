@@ -1,0 +1,26 @@
+# European FLEURS set, 8 languages (decision 2026-11-16): de fr en it es nl pl sv.
+# Chosen for buyer market, speakers, new information and data fit; Portuguese dropped because
+# FLEURS Portuguese is Brazilian. 150 distinct sentences each, clean + Twilio-EU phone audio.
+# All 8 come from the pinned Open ASR Leaderboard packaging (CC-BY-4.0). ~5 GB download.
+name: eu-fleurs8
+source: hf_parquet
+hf:
+  repo: nithinraok/asr-leaderboard-datasets
+  revision: c2cf5594260a64f337950298914c7e41f0ea70dc
+  files:
+    - {path: data/fleurs/de_test.parquet, lang: de, prefix: fleurs-de-}
+    - {path: data/fleurs/fr_test.parquet, lang: fr, prefix: fleurs-fr-}
+    - {path: data/fleurs/es_test.parquet, lang: es, prefix: fleurs-es-}
+    - {path: data/fleurs/it_test.parquet, lang: it, prefix: fleurs-it-}
+    - {path: data/fleurs/nl_test.parquet, lang: nl, prefix: fleurs-nl-}
+    - {path: data/fleurs/pl_test.parquet, lang: pl, prefix: fleurs-pl-}
+    - {path: data/fleurs/en_test.parquet, lang: en, prefix: fleurs-en-}
+    - {path: data/fleurs/sv_test.parquet, lang: sv, prefix: fleurs-sv-}
+fields: {id: file_name, audio: audio, reference: text, duration: duration}
+sample: {n: 150, seed: 7, max_duration_s: 20, unique_text: true}
+conditions: [native, twilio-eu]
+split: public
+reference_origin: human            # FLEURS transcripts are human-written source sentences
+reviewed: false
+stop_secs: 0.2
+extra_pad_s: 0.5

@@ -1,0 +1,22 @@
+# EU-1 reproduction set: full FLEURS test split for the 7 wave-1 languages, clean audio only,
+# so OLB-compatible WER can be checked against published model-card numbers.
+name: olb-reproduce
+source: hf_parquet
+hf:
+  repo: nithinraok/asr-leaderboard-datasets
+  revision: c2cf5594260a64f337950298914c7e41f0ea70dc
+  files:
+    - {path: data/fleurs/de_test.parquet, lang: de, prefix: fleurs-de-}
+    - {path: data/fleurs/fr_test.parquet, lang: fr, prefix: fleurs-fr-}
+    - {path: data/fleurs/es_test.parquet, lang: es, prefix: fleurs-es-}
+    - {path: data/fleurs/it_test.parquet, lang: it, prefix: fleurs-it-}
+    - {path: data/fleurs/pt_test.parquet, lang: pt, prefix: fleurs-pt-}
+    - {path: data/fleurs/nl_test.parquet, lang: nl, prefix: fleurs-nl-}
+    - {path: data/fleurs/pl_test.parquet, lang: pl, prefix: fleurs-pl-}
+fields: {id: file_name, audio: audio, reference: text, duration: duration}
+conditions: [native]
+split: public
+reference_origin: human
+reviewed: false
+stop_secs: 0.2
+extra_pad_s: 0.5

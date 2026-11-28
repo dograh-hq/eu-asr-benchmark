@@ -1,0 +1,43 @@
+# European FLEURS set: 16 languages, 150 distinct sentences each, stratified by duration,
+# clean audio + simulated EU phone line (Twilio-EU G.711 chain). All CC-BY-4.0.
+# 15 languages come from the Open ASR Leaderboard packaging (pinned). Norwegian (nb) is not in
+# it, so it comes from Google's original FLEURS parquet conversion (pinned), whose schema differs:
+# id from `path`, reference from `raw_transcription`, duration from `num_samples` at 16 kHz.
+# Greek: ml-1 cannot expand numbers (num2words has no Greek); rely on semantic WER there.
+# Download is ~10 GB of parquet (one file per language): import on the run box, not the laptop.
+name: eu-fleurs16
+source: hf_parquet
+hf:
+  repo: nithinraok/asr-leaderboard-datasets
+  revision: c2cf5594260a64f337950298914c7e41f0ea70dc
+  files:
+    - {path: data/fleurs/de_test.parquet, lang: de, prefix: fleurs-de-}
+    - {path: data/fleurs/fr_test.parquet, lang: fr, prefix: fleurs-fr-}
+    - {path: data/fleurs/es_test.parquet, lang: es, prefix: fleurs-es-}
+    - {path: data/fleurs/it_test.parquet, lang: it, prefix: fleurs-it-}
+    - {path: data/fleurs/pt_test.parquet, lang: pt, prefix: fleurs-pt-}
+    - {path: data/fleurs/nl_test.parquet, lang: nl, prefix: fleurs-nl-}
+    - {path: data/fleurs/pl_test.parquet, lang: pl, prefix: fleurs-pl-}
+    - {path: data/fleurs/en_test.parquet, lang: en, prefix: fleurs-en-}
+    - {path: data/fleurs/cs_test.parquet, lang: cs, prefix: fleurs-cs-}
+    - {path: data/fleurs/da_test.parquet, lang: da, prefix: fleurs-da-}
+    - {path: data/fleurs/sv_test.parquet, lang: sv, prefix: fleurs-sv-}
+    - {path: data/fleurs/fi_test.parquet, lang: fi, prefix: fleurs-fi-}
+    - {path: data/fleurs/ro_test.parquet, lang: ro, prefix: fleurs-ro-}
+    - {path: data/fleurs/hu_test.parquet, lang: hu, prefix: fleurs-hu-}
+    - {path: data/fleurs/el_test.parquet, lang: el, prefix: fleurs-el-}
+    - path: nb_no/test/0000.parquet
+      repo: google/fleurs
+      revision: 168de341b3db6859a9bac1c50a2ef5e3b47647e0   # refs/convert/parquet, pinned
+      lang: "no"
+      prefix: fleurs-no-
+      fields: {id: path, audio: audio, reference: raw_transcription, duration: num_samples}
+      duration_from_samples: 16000
+fields: {id: file_name, audio: audio, reference: text, duration: duration}
+sample: {n: 150, seed: 7, max_duration_s: 20, unique_text: true}
+conditions: [native, twilio-eu]
+split: public
+reference_origin: human            # FLEURS transcripts are human-written source sentences
+reviewed: false
+stop_secs: 0.2
+extra_pad_s: 0.5

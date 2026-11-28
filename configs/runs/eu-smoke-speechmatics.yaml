@@ -1,0 +1,12 @@
+# Speechmatics-only re-run of eu-smoke (2026-11-23): the first smoke run pinned model
+# "enhanced", which the Agent API rejects; the config now uses Pipecat's default (linden-1).
+# Same 5 sentences per language, both audio types. About $0.06; paid: needs --yes.
+name: eu-smoke-speechmatics
+dataset: data/eu-fleurs6
+models: [speechmatics-enhanced-eu]
+conditions: [native, twilio-eu]
+levels: [1]
+level_overrides: {1: {per_lang: 5}}
+repeats: 1
+max_usd: 0.5
+db: results/eu-smoke.sqlite

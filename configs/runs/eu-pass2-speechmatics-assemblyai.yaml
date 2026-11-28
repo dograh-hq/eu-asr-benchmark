@@ -1,0 +1,13 @@
+# Pass 2 redo for Speechmatics + AssemblyAI after their accounts were upgraded (2026-11-25).
+# Main run 20261124T110708Z-a32c18 pass 2 failed on free-tier limits (Speechmatics 2 concurrent,
+# AssemblyAI 5 new sessions/min). Same settings as the main run's pass 2: 8 per vendor, twilio-eu.
+name: eu-pass2-speechmatics-assemblyai
+dataset: data/eu-fleurs6
+models: [speechmatics-enhanced-eu, assemblyai-u36pro-rt-eu]
+conditions: [twilio-eu]
+levels: [8]
+parallel_models: true
+repeats: 1
+retries: 1
+max_usd: 5.0
+db: results/eu.sqlite

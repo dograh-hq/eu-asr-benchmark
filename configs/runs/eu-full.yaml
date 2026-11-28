@@ -1,0 +1,37 @@
+# EU benchmark, full paid run: 11 models x 6 languages (de fr en it es nl; pl and sv dropped 2026-11-21).
+#   pass 1 = level 1: one call at a time, clean + Twilio-EU phone audio, all 150 sentences
+#            (accuracy, and clean-vs-phone-line comparison)
+#   pass 2 = level 8: 8 calls at the same time per vendor (~88 total), phone-line audio only,
+#            all 150 sentences. Load-tested on the benchmark server 2026-11-24: passes at 88, fails from ~300
+#            (speed under load; the judge reads 10% of it for semantic WER under load)
+# Paid: prints its projection and needs --yes. Import first:
+#   uv run asr-bench dataset import configs/datasets/eu-fleurs6.yaml
+# Score (judge through the Batch API, set in configs/judge.yaml):
+#   uv run asr-bench score <run_id> --db results/eu.sqlite --judge --judge-levels 1 #       --judge-sentences 50 --judge-sample-frac 0.1 --no-skip-exact --judge-max-usd 60
+#   (--no-skip-exact: judge every transcript, like Pipecat; decision 2026-11-21)
+name: eu-full
+dataset: data/eu-fleurs6
+models:
+  - deepgram-nova3-eu
+  - deepgram-nova3-multi-eu
+  - soniox-rt-v6-eu
+  - speechmatics-enhanced-eu
+  - elevenlabs-scribe-v2-rt
+  - gladia-solaria1-eu
+  - azure-speech-eu
+  - aws-transcribe-eu
+  - google-chirp3-eu
+  - gemini-live-transcribe
+  - assemblyai-u36pro-rt-eu
+conditions: [native, twilio-eu]
+levels: [1, 8]
+level_overrides:
+  8: {conditions: [twilio-eu]}
+# Level N = N calls in flight per model (vendor), all 11 models side by side: pass 1 has 11
+# on the box (1 per model, ~8 h instead of ~3.4 days), pass 2 has 88 (8 per model). Each
+# model keeps the serial run's seeded order across its languages x conditions; cost cap shared.
+parallel_models: true
+repeats: 1
+retries: 1
+max_usd: 100.0         # cost sheet final (2026-11-21): vendors about $70 for both passes with 5% retries
+db: results/eu.sqlite

@@ -1,0 +1,14 @@
+# Gemini Live concurrency probe (2026-11-24) before the full run: 8 calls in flight at once
+# (pass 2's per-vendor load), phone-line audio, 6 languages x 5 sentences = 30 calls.
+# Google documents no Live API session limit for prepaid Tier 1; this checks for 429s.
+# About $0.07. Paid: needs --yes.
+name: eu-probe-gemini8
+dataset: data/eu-fleurs6
+models: [gemini-live-transcribe]
+conditions: [twilio-eu]
+levels: [8]
+level_overrides: {8: {per_lang: 5}}
+parallel_models: true
+repeats: 1
+max_usd: 0.5
+db: results/eu-smoke.sqlite

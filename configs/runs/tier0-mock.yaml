@@ -1,0 +1,18 @@
+# Tier 0: free end-to-end run against the local mock (~5 min on the laptop).
+name: tier0-mock
+dataset: data/pipecat-public-20
+models: [mock-stream, mock-stream-natural, mock-batch]
+conditions: [native, tel8k]
+levels: [1, 8]
+limit: 10
+drain_quiet_s: 0.5
+max_usd: 0
+db: results/tier0.sqlite
+mock: {delay_s: 0.15, jitter_s: 0.02, rate_429: 0.05, timeout_rate: 0.03}
+# 10 arrivals per cell are too few for the default ramp/cooldown (one mean session each):
+# every session would be excluded from latency. Short windows keep level 8 measurable here.
+load: {ramp_s: 0.5, cool_s: 0.5}
+# Control vendor: its own clean mock (the fault rates above never reach it), ~5 % of sessions.
+control: {model: mock-stream, share: 0.05}
+# Network samples every 5 s to every model host and a neutral CDN host (default).
+network_probe: {interval_s: 5.0}

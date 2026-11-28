@@ -1,0 +1,7 @@
+# Harness calibration [D27] + load feasibility [D28]. Free: local mock only.
+dataset: data/pipecat-public-20
+limit: 20
+delay_s: 0.15          # fixed mock reply delay; measured values must match it
+levels: [1, 8, 32]     # 64 = stretch; run it on the real instance
+sessions_min: 20
+drain_quiet_s: 0.5     # mock sends all finals at once; a long drain only wastes time

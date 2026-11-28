@@ -1,0 +1,17 @@
+{
+  "name": "mini",
+  "hash": "8bf944806400a52428bd65d1a1287f7fffe9e72071ee2d0c39addb2a3a63c535",
+  "n": 4,
+  "params": {
+    "importer": "1",
+    "stop_secs": 0.2,
+    "pad_s": 0.7,
+    "conditions": {
+      "native": "orig (capped at 16k)",
+      "tel8k": 8000
+    },
+    "resampler": "soxr-VHQ",
+    "vad": "pipecat-silero",
+    "limit": 20
+  }
+}

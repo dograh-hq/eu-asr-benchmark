@@ -1,0 +1,39 @@
+# Teardown (2026-11-24): service is our DrainingGladiaSTTService (src/asr_bench/adapters/gladia_stt.py),
+# not Pipecat's GladiaSTTService. Pipecat 1.15 sends stop_recording and closes the socket at once
+# (CancelFrame/cleanup send none), but Gladia post-processes after stop_recording and closes the
+# socket itself with code 1000; sessions not closed that way stay "processing" server-side and hold
+# one of the account's 30 concurrent-session slots. In the 2026-11-24 production run 30 stalled
+# sessions filled the quota, then 1,713 connects failed instantly with 429. The subclass waits up to
+# stop_wait_s for Gladia's close (trailing finals still count), close_timeout_s covers that wait,
+# drain_finals_on_close keeps the collector alive during it, and a session Gladia never closes is
+# stored as vendor_stall (retryable), never as ok with a truncated transcript.
+# Gladia Solaria-1 live through Pipecat's GladiaSTTService.
+# Formatting: Pipecat defaults (model solaria-1; Gladia returns punctuated text; no diarization,
+# no pre/realtime processing, Gladia VAD events off; maximum_duration_without_endpointing 5 s).
+# Endpoint: Pipecat sends nothing on VADUserStoppedSpeakingFrame -> forced_endpoint: false;
+# finals come from Gladia's own endpointing (AA fallback metrics).
+# Language: Pipecat never sends `language` to Gladia, only language_config, so the language is
+# pinned there; code_switching off (one language per stream, like every other config).
+# Region: Pipecat's region param "eu-west" (also its default). Not confirmed in the Gladia docs we
+# fetched (coverage-closed.md: EU endpoint "?").
+mode: streaming
+adapter: pipecat_service
+service: asr_bench.adapters.gladia_stt.DrainingGladiaSTTService
+provider: Gladia
+url: https://api.gladia.io/v2/live     # session-init host, netcheck only; the WS URL is per session
+region: eu-west
+init: {region: eu-west, stop_wait_s: 20}
+close_timeout_s: 25            # > stop_wait_s; session close bound = 28 s
+drain_finals_on_close: true
+api_key_env: GLADIA_API_KEY
+params: {model: solaria-1, language_config: {code_switching: false}}
+settings_types: {language_config: pipecat.services.gladia.config.LanguageConfig}
+language_param: language_config.languages
+forced_endpoint: false
+# All 16 Y for Solaria-1 (Gladia publishes no streaming/batch split).
+languages: {de: [de], fr: [fr], es: [es], it: [it], pt: [pt], nl: [nl], pl: [pl], en: [en], cs: [cs], da: [da], sv: [sv], "no": ["no"], fi: [fi], ro: [ro], hu: [hu], el: [el]}
+hosting: hosted
+# Price: self-serve real-time 0.68 EUR/hour (0.0113 EUR/min), EUR only on the page.
+# USD converted at the ECB reference rate 1.1193 USD/EUR (2026-11-09): 0.68/60*1.1193.
+price: {unit: per_minute, usd: 0.01269, eur: 0.01133, fx: "ECB 2026-11-09 1.1193", source: "https://www.gladia.io/pricing", checked: 2026-11-10}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

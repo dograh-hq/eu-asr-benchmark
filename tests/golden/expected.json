@@ -1,0 +1,557 @@
+{
+  "comparisons": [
+    {
+      "a": "mock-batch",
+      "b": "mock-stream",
+      "condition": "native",
+      "lang": "en",
+      "level": 1.0,
+      "n_paired": 2,
+      "p95_ms_diff": null,
+      "pooled_wer_diff": {
+        "diff": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "n": 2,
+        "verdict": "not distinguishable"
+      }
+    },
+    {
+      "a": "mock-batch",
+      "b": "mock-stream",
+      "condition": "tel8k",
+      "lang": "en",
+      "level": 1.0,
+      "n_paired": 2,
+      "p95_ms_diff": null,
+      "pooled_wer_diff": {
+        "diff": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "n": 2,
+        "verdict": "not distinguishable"
+      }
+    }
+  ],
+  "phone_line": [
+    {
+      "clean_wer": 0.0,
+      "condition": "tel8k",
+      "lang": "en",
+      "level": 1.0,
+      "model": "mock-batch",
+      "n_paired": 2,
+      "p50_ms_diff": null,
+      "phone_wer": 0.0,
+      "semantic_wer_diff": null,
+      "wer_diff": {
+        "diff": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "n": 2,
+        "verdict": "not distinguishable"
+      }
+    },
+    {
+      "clean_wer": 0.0,
+      "condition": "tel8k",
+      "lang": "en",
+      "level": 1.0,
+      "model": "mock-stream",
+      "n_paired": 2,
+      "p50_ms_diff": null,
+      "phone_wer": 0.0,
+      "semantic_wer_diff": null,
+      "wer_diff": {
+        "diff": 0.0,
+        "hi": 0.0,
+        "lo": 0.0,
+        "n": 2,
+        "verdict": "not distinguishable"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "attempted": 4,
+      "cer": null,
+      "cold_ms": null,
+      "completed": 2,
+      "completion": 0.5,
+      "condition": "native",
+      "config_id": "5c56bde080a16393",
+      "cost_per_1k_min": 0.0,
+      "cost_usd": 0.0,
+      "del": 0,
+      "first_try_completion": 0.5,
+      "hosting": "local-mock",
+      "ins": 0,
+      "lang": "en",
+      "latency": {
+        "max": 423.11,
+        "n": 2,
+        "p50": 380.27,
+        "p90": 414.55,
+        "p95": 418.83,
+        "p95_ci": null,
+        "p99": 422.26,
+        "p99_ci": null
+      },
+      "latency_metric": "utterance_ms",
+      "latency_secondary": {
+        "ttfb_ms": {
+          "n": 2,
+          "p50": 379.92,
+          "p95": 418.43
+        },
+        "vad_detect_lag_ms": {
+          "n": 2,
+          "p50": 6.06,
+          "p95": 6.29
+        }
+      },
+      "level": 1.0,
+      "mean_wer": 0.0,
+      "mode": "batch",
+      "model": "mock-batch",
+      "olb_wer": null,
+      "perfect": 1.0,
+      "pooled_wer": 0.0,
+      "pooled_wer_ci": [
+        0.0,
+        0.0
+      ],
+      "provider": "openai_batch",
+      "recovered": 0,
+      "ref_words": 9,
+      "region": null,
+      "retried": 0,
+      "semantic_n": 0,
+      "semantic_wer": null,
+      "semantic_wer_ci": [
+        null,
+        null
+      ],
+      "slices": {
+        "3-8s": {
+          "n": 1,
+          "p50_ms": 423.11,
+          "pooled_wer": 0.0
+        },
+        "<3s": {
+          "n": 1,
+          "p50_ms": 337.42,
+          "pooled_wer": 0.0
+        },
+        ">8s": {
+          "n": 0,
+          "p50_ms": null,
+          "pooled_wer": null
+        }
+      },
+      "slip_p99_max_ms": 2.32,
+      "statuses": {
+        "ok": 2,
+        "timeout": 1,
+        "vendor_error": 1
+      },
+      "sub": 0
+    },
+    {
+      "attempted": 4,
+      "cer": null,
+      "cold_ms": null,
+      "completed": 2,
+      "completion": 0.5,
+      "condition": "tel8k",
+      "config_id": "5c56bde080a16393",
+      "cost_per_1k_min": 0.0,
+      "cost_usd": 0.0,
+      "del": 0,
+      "first_try_completion": 0.5,
+      "hosting": "local-mock",
+      "ins": 0,
+      "lang": "en",
+      "latency": {
+        "max": 348.25,
+        "n": 2,
+        "p50": 344.28,
+        "p90": 347.45,
+        "p95": 347.85,
+        "p95_ci": null,
+        "p99": 348.17,
+        "p99_ci": null
+      },
+      "latency_metric": "utterance_ms",
+      "latency_secondary": {
+        "ttfb_ms": {
+          "n": 2,
+          "p50": 343.84,
+          "p95": 347.52
+        },
+        "vad_detect_lag_ms": {
+          "n": 2,
+          "p50": 14.23,
+          "p95": 14.3
+        }
+      },
+      "level": 1.0,
+      "mean_wer": 0.0,
+      "mode": "batch",
+      "model": "mock-batch",
+      "olb_wer": null,
+      "perfect": 1.0,
+      "pooled_wer": 0.0,
+      "pooled_wer_ci": [
+        0.0,
+        0.0
+      ],
+      "provider": "openai_batch",
+      "recovered": 0,
+      "ref_words": 9,
+      "region": null,
+      "retried": 0,
+      "semantic_n": 0,
+      "semantic_wer": null,
+      "semantic_wer_ci": [
+        null,
+        null
+      ],
+      "slices": {
+        "3-8s": {
+          "n": 1,
+          "p50_ms": 340.31,
+          "pooled_wer": 0.0
+        },
+        "<3s": {
+          "n": 1,
+          "p50_ms": 348.25,
+          "pooled_wer": 0.0
+        },
+        ">8s": {
+          "n": 0,
+          "p50_ms": null,
+          "pooled_wer": null
+        }
+      },
+      "slip_p99_max_ms": 7.07,
+      "statuses": {
+        "ok": 2,
+        "timeout": 1,
+        "vendor_error": 1
+      },
+      "sub": 0
+    },
+    {
+      "attempted": 4,
+      "cer": null,
+      "cold_ms": null,
+      "completed": 2,
+      "completion": 0.5,
+      "condition": "native",
+      "config_id": "e4c34ae8256b4a60",
+      "cost_per_1k_min": 0.0,
+      "cost_usd": 0.0,
+      "del": 0,
+      "first_try_completion": 0.5,
+      "hosting": "local-mock",
+      "ins": 0,
+      "lang": "en",
+      "latency": {
+        "max": 333.07,
+        "n": 2,
+        "p50": 330.21,
+        "p90": 332.49,
+        "p95": 332.78,
+        "p95_ci": null,
+        "p99": 333.01,
+        "p99_ci": null
+      },
+      "latency_metric": "ttfs_ms",
+      "latency_secondary": {
+        "aa_ms": {
+          "n": 2,
+          "p50": 330.07,
+          "p95": 332.51
+        },
+        "finalize_ack_ms": {
+          "n": 2,
+          "p50": 330.21,
+          "p95": 332.78
+        },
+        "first_final_ms": {
+          "n": 2,
+          "p50": 330.07,
+          "p95": 332.51
+        },
+        "from_finalize_ms": {
+          "n": 2,
+          "p50": 122.62,
+          "p95": 123.88
+        },
+        "vad_detect_lag_ms": {
+          "n": 2,
+          "p50": 7.59,
+          "p95": 8.9
+        }
+      },
+      "level": 1.0,
+      "mean_wer": 0.0,
+      "mode": "streaming",
+      "model": "mock-stream",
+      "olb_wer": null,
+      "perfect": 1.0,
+      "pooled_wer": 0.0,
+      "pooled_wer_ci": [
+        0.0,
+        0.0
+      ],
+      "provider": "mock_stream",
+      "recovered": 0,
+      "ref_words": 9,
+      "region": null,
+      "retried": 0,
+      "semantic_n": 0,
+      "semantic_wer": null,
+      "semantic_wer_ci": [
+        null,
+        null
+      ],
+      "slices": {
+        "3-8s": {
+          "n": 1,
+          "p50_ms": 333.07,
+          "pooled_wer": 0.0
+        },
+        "<3s": {
+          "n": 1,
+          "p50_ms": 327.35,
+          "pooled_wer": 0.0
+        },
+        ">8s": {
+          "n": 0,
+          "p50_ms": null,
+          "pooled_wer": null
+        }
+      },
+      "slip_p99_max_ms": 19.76,
+      "statuses": {
+        "ok": 2,
+        "timeout": 1,
+        "vendor_error": 1
+      },
+      "sub": 0
+    },
+    {
+      "attempted": 4,
+      "cer": null,
+      "cold_ms": null,
+      "completed": 2,
+      "completion": 0.5,
+      "condition": "tel8k",
+      "config_id": "e4c34ae8256b4a60",
+      "cost_per_1k_min": 0.0,
+      "cost_usd": 0.0,
+      "del": 0,
+      "first_try_completion": 0.5,
+      "hosting": "local-mock",
+      "ins": 0,
+      "lang": "en",
+      "latency": {
+        "max": 335.81,
+        "n": 2,
+        "p50": 335.44,
+        "p90": 335.74,
+        "p95": 335.77,
+        "p95_ci": null,
+        "p99": 335.8,
+        "p99_ci": null
+      },
+      "latency_metric": "ttfs_ms",
+      "latency_secondary": {
+        "aa_ms": {
+          "n": 2,
+          "p50": 335.3,
+          "p95": 335.52
+        },
+        "finalize_ack_ms": {
+          "n": 2,
+          "p50": 335.44,
+          "p95": 335.77
+        },
+        "first_final_ms": {
+          "n": 2,
+          "p50": 335.3,
+          "p95": 335.52
+        },
+        "from_finalize_ms": {
+          "n": 2,
+          "p50": 121.13,
+          "p95": 121.16
+        },
+        "vad_detect_lag_ms": {
+          "n": 2,
+          "p50": 14.29,
+          "p95": 14.61
+        }
+      },
+      "level": 1.0,
+      "mean_wer": 0.0,
+      "mode": "streaming",
+      "model": "mock-stream",
+      "olb_wer": null,
+      "perfect": 1.0,
+      "pooled_wer": 0.0,
+      "pooled_wer_ci": [
+        0.0,
+        0.0
+      ],
+      "provider": "mock_stream",
+      "recovered": 0,
+      "ref_words": 9,
+      "region": null,
+      "retried": 0,
+      "semantic_n": 0,
+      "semantic_wer": null,
+      "semantic_wer_ci": [
+        null,
+        null
+      ],
+      "slices": {
+        "3-8s": {
+          "n": 1,
+          "p50_ms": 335.81,
+          "pooled_wer": 0.0
+        },
+        "<3s": {
+          "n": 1,
+          "p50_ms": 335.06,
+          "pooled_wer": 0.0
+        },
+        ">8s": {
+          "n": 0,
+          "p50_ms": null,
+          "pooled_wer": null
+        }
+      },
+      "slip_p99_max_ms": 4.85,
+      "statuses": {
+        "ok": 2,
+        "timeout": 1,
+        "vendor_error": 1
+      },
+      "sub": 0
+    }
+  ],
+  "run": {
+    "clock": {
+      "implementation": "QueryPerformanceCounter()",
+      "monotonic": true,
+      "name": "perf_counter",
+      "resolution_s": 1e-07
+    },
+    "created_utc": "2026-11-02T13:07:57.671098+00:00",
+    "dataset": "C:\\Users\\Lenovo\\research\\asr-bench\\tests\\fixtures\\mini",
+    "dataset_hash": "8bf944806400a52428bd65d1a1287f7fffe9e72071ee2d0c39addb2a3a63c535",
+    "instance": {
+      "cpus": 8,
+      "host": "LAPTOP-KRKB5AUI",
+      "machine": "AMD64",
+      "mem_gb": 5.8,
+      "os": "Windows-11-10.0.22621-SP0",
+      "python": "3.12.6"
+    },
+    "n_samples": 4,
+    "network": {
+      "mock-batch": {
+        "connect_ms": 1.9918,
+        "n": 20,
+        "tcp_connect_ms": 1.8378,
+        "url": "http://127.0.0.1:49679/v1"
+      },
+      "mock-stream": {
+        "connect_ms": 1.6395,
+        "n": 20,
+        "tcp_connect_ms": 1.5985,
+        "url": "ws://127.0.0.1:49683"
+      }
+    },
+    "reference_origin": [
+      "gemini"
+    ],
+    "reviewed_frac": 0.0,
+    "run_id": "golden-run",
+    "score_id": "94aee29170fff434",
+    "split": [
+      "public"
+    ],
+    "stop_secs": 0.2,
+    "validity": {
+      "budget_stop": false,
+      "levels": [
+        {
+          "completed": 4,
+          "condition": "native",
+          "cpu_flag": false,
+          "cpu_mean": 18.387878787878787,
+          "cpu_over_80_frac": 0.030303030303030304,
+          "level": 1.0,
+          "loop_lag_max_ms": 565.7824,
+          "loop_lag_p99_ms": 401.3241060000018,
+          "model": "mock-stream",
+          "repeat": 0,
+          "rows_ok": true,
+          "valid": false,
+          "written": 4
+        },
+        {
+          "completed": 4,
+          "condition": "tel8k",
+          "cpu_flag": false,
+          "cpu_mean": 14.5625,
+          "cpu_over_80_frac": 0.0,
+          "level": 1.0,
+          "loop_lag_max_ms": 154.7962,
+          "loop_lag_p99_ms": 36.31174500000065,
+          "model": "mock-stream",
+          "repeat": 0,
+          "rows_ok": true,
+          "valid": false,
+          "written": 4
+        },
+        {
+          "completed": 4,
+          "condition": "native",
+          "cpu_flag": false,
+          "cpu_mean": 11.917391304347827,
+          "cpu_over_80_frac": 0.0,
+          "level": 1.0,
+          "loop_lag_max_ms": 135.3127,
+          "loop_lag_p99_ms": 60.91005599999917,
+          "model": "mock-batch",
+          "repeat": 0,
+          "rows_ok": true,
+          "valid": false,
+          "written": 4
+        },
+        {
+          "completed": 4,
+          "condition": "tel8k",
+          "cpu_flag": false,
+          "cpu_mean": 12.152173913043478,
+          "cpu_over_80_frac": 0.0,
+          "level": 1.0,
+          "loop_lag_max_ms": 125.1672,
+          "loop_lag_p99_ms": 50.76774799999867,
+          "model": "mock-batch",
+          "repeat": 0,
+          "rows_ok": true,
+          "valid": false,
+          "written": 4
+        }
+      ],
+      "spent_usd": 0.0,
+      "valid": false
+    }
+  }
+}

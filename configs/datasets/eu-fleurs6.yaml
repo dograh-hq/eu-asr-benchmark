@@ -1,0 +1,29 @@
+# European FLEURS set, 6 languages (decision 2026-11-21: Polish and Swedish dropped from the
+# 8-language set of 2026-11-16): de fr en it es nl.
+# Chosen for buyer market, speakers, new information and data fit; Portuguese dropped because
+# FLEURS Portuguese is Brazilian. 150 distinct sentences each, clean + Twilio-EU phone audio.
+# All 6 come from the pinned Open ASR Leaderboard packaging (CC-BY-4.0).
+name: eu-fleurs6
+source: hf_parquet
+hf:
+  repo: nithinraok/asr-leaderboard-datasets
+  revision: c2cf5594260a64f337950298914c7e41f0ea70dc
+  files:
+    - {path: data/fleurs/de_test.parquet, lang: de, prefix: fleurs-de-}
+    - {path: data/fleurs/fr_test.parquet, lang: fr, prefix: fleurs-fr-}
+    - {path: data/fleurs/es_test.parquet, lang: es, prefix: fleurs-es-}
+    - {path: data/fleurs/it_test.parquet, lang: it, prefix: fleurs-it-}
+    - {path: data/fleurs/nl_test.parquet, lang: nl, prefix: fleurs-nl-}
+    - {path: data/fleurs/en_test.parquet, lang: en, prefix: fleurs-en-}
+fields: {id: file_name, audio: audio, reference: text, duration: duration}
+sample: {n: 150, seed: 7, max_duration_s: 20, unique_text: true}
+conditions: [native, twilio-eu]
+# Decision 2026-11-23: many FLEURS en/nl recordings peak near -54 dBFS (VAD found no speech in
+# 125 of 900 clips). Every clip gets one gain to -23 dBFS RMS, peak capped at -1 dBFS, before
+# the phone chain, the level a call reaches a vendor at.
+level: {rms_dbfs: -23, peak_dbfs: -1}
+split: public
+reference_origin: human            # FLEURS transcripts are human-written source sentences
+reviewed: false
+stop_secs: 0.2
+extra_pad_s: 0.5

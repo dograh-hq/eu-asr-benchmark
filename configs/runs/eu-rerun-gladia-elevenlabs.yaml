@@ -1,0 +1,18 @@
+# Re-run of 2 vendors from eu-full (2026-11-25), same settings as eu-full:
+#   gladia: main run's pass 1 lost to stuck sessions (429); re-run with the teardown fix (330d965).
+#   elevenlabs: credit ran out mid pass 1; re-run after top-up.
+# pass 1 = level 1 (1 call at a time per vendor, clean + Twilio-EU), pass 2 = level 8 (8 at once, Twilio-EU).
+name: eu-rerun-gladia-elevenlabs
+dataset: data/eu-fleurs6
+models:
+  - gladia-solaria1-eu
+  - elevenlabs-scribe-v2-rt
+conditions: [native, twilio-eu]
+levels: [1, 8]
+level_overrides:
+  8: {conditions: [twilio-eu]}
+parallel_models: true
+repeats: 1
+retries: 1
+max_usd: 15.0          # projection ~$10 (Gladia ~$7, ElevenLabs ~$3)
+db: results/eu.sqlite

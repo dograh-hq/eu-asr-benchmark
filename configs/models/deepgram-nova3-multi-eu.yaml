@@ -1,0 +1,13 @@
+# Deepgram Nova-3 multilingual (code-switching) mode, EU endpoint: one config for every language.
+mode: streaming
+adapter: deepgram_ws
+provider: Deepgram
+url: wss://api.eu.deepgram.com/v1/listen
+region: eu
+netcheck_also: [wss://api.deepgram.com/v1/listen]
+api_key_env: DEEPGRAM_API_KEY
+params: {model: nova-3-general}
+languages: {"*": multi}
+hosting: hosted
+price: {unit: per_minute, usd: 0.0092, source: "https://deepgram.com/pricing (Nova-3 multilingual)", checked: 2026-11-05}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

@@ -1,0 +1,10 @@
+# Tier 2 = Milestone 1: 100 public samples, concurrency 1 and 8. PAID, approve the projection first.
+# Needs: uv run asr-bench dataset import configs/datasets/pipecat-public.yaml --limit 100
+name: tier2-milestone1
+dataset: data/pipecat-public-100
+models: [deepgram-nova3, nemotron35-transcribe-deepinfra]
+conditions: [native, tel8k]
+levels: [1, 8]
+repeats: 1
+max_usd: 5.00
+db: results/bench.sqlite

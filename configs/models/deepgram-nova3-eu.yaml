@@ -1,0 +1,15 @@
+# Deepgram Nova-3, one language per stream, EU endpoint. Same Pipecat defaults as
+# deepgram-nova3.yaml (PIPECAT_DEFAULTS in deepgram_ws.py); only url, region and language differ.
+# [U] confirm before EU-2: nova-3-general accepts every language below; EU host takes the same key.
+mode: streaming
+adapter: deepgram_ws
+provider: Deepgram
+url: wss://api.eu.deepgram.com/v1/listen
+region: eu
+netcheck_also: [wss://api.deepgram.com/v1/listen]     # US host, to show what the EU endpoint saves
+api_key_env: DEEPGRAM_API_KEY
+params: {model: nova-3-general}
+languages: {de: de, fr: fr, en: en, es: es, it: it, pt: pt, nl: nl, pl: pl, sv: sv, da: da, fi: fi, "no": "no", cs: cs, ro: ro, el: el, hu: hu}
+hosting: hosted
+price: {unit: per_minute, usd: 0.0077, source: "https://deepgram.com/pricing (Nova-3 monolingual)", checked: 2026-11-05}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

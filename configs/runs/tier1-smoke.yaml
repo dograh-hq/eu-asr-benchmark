@@ -1,0 +1,11 @@
+# Tier 1 smoke: 10 samples x Deepgram + Nemotron Transcribe, native + tel8k, concurrency 1.
+# PAID. Needs DEEPGRAM_API_KEY, DEEPINFRA_API_KEY (and ANTHROPIC_API_KEY to judge).
+name: tier1-smoke
+dataset: data/pipecat-public-20
+models: [deepgram-nova3, nemotron35-transcribe-deepinfra]
+conditions: [native, tel8k]
+levels: [1]
+repeats: 1
+limit: 10
+max_usd: 1.00
+db: results/bench.sqlite

@@ -1,0 +1,6 @@
+mode: streaming
+adapter: mock_stream
+url: ${MOCK_WS}
+forced_endpoint: true
+hosting: local-mock
+price: {unit: free}

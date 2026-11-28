@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+results/*
+!results/eu-2026-11/
+data/*
+!data/judge_gate/
+.env
+reference/
+*.sqlite
+*.db
+.pytest_cache/
+!tests/golden/golden.sqlite
+.Rhistory

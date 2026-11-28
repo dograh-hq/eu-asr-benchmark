@@ -1,0 +1,9 @@
+mode: batch
+adapter: chat_audio
+base_url: ${MOCK_HTTP}
+model: mock-nemotron
+required_sample_rate: 16000
+params: {chat_template_kwargs: {enable_thinking: false}}
+extra_headers: {X-Mock-Sample: "{sample_id}"}
+hosting: local-mock
+price: {unit: free}

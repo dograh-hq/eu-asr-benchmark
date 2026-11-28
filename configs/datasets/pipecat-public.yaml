@@ -1,0 +1,12 @@
+name: pipecat-public
+source: hf_parquet
+hf:
+  repo: pipecat-ai/stt-benchmark-data
+  revision: main
+  files: [data/train-00000-of-00001.parquet]
+fields: {id: sample_id, audio: audio, reference: transcription, duration: duration_seconds}
+split: public
+reference_origin: gemini        # [D15] not human-verified
+reviewed: false
+stop_secs: 0.2
+extra_pad_s: 0.5                # pad = stop_secs + 0.5 s [D12]

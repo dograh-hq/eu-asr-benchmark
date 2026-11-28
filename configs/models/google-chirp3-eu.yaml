@@ -1,0 +1,45 @@
+# Google Cloud Speech-to-Text V2 Chirp 3 through Pipecat's GoogleSTTService (gRPC streaming).
+# Formatting: Pipecat defaults (enable_automatic_punctuation true, interim results on, no spoken
+# punctuation, no profanity filter, no diarization).
+# Endpoint: Pipecat sends nothing on VADUserStoppedSpeakingFrame -> forced_endpoint: false.
+# Region: location "eu" (multi-region, GA per coverage-closed.md) -> eu-speech.googleapis.com.
+# Credentials: none passed, so Pipecat uses Google Application Default Credentials
+# (google.auth.default): a service-account file in GOOGLE_APPLICATION_CREDENTIALS if set, else
+# the gcloud user login at ~/.config/gcloud/application_default_credentials.json. The project
+# comes from GOOGLE_CLOUD_PROJECT in .env.
+# Language: Pipecat ignores `language` at init for Google; the recogniser takes `languages`.
+mode: streaming
+adapter: pipecat_service
+service: pipecat.services.google.stt.GoogleSTTService
+provider: Google
+url: https://eu-speech.googleapis.com     # netcheck only
+region: eu
+init: {location: eu}
+api_key_arg: null
+params: {model: chirp_3}
+language_param: languages
+forced_endpoint: false
+# Y for all but cs, no, hu, which are P (Preview) in coverage-closed.md: included, read with care.
+# FLEURS pt -> pt-BR; Pipecat maps nb-NO to Google's no-NO.
+languages:
+  de: [de-DE]
+  fr: [fr-FR]
+  es: [es-ES]
+  it: [it-IT]
+  pt: [pt-BR]
+  nl: [nl-NL]
+  pl: [pl-PL]
+  en: [en-US]
+  cs: [cs-CZ]     # P: Preview
+  da: [da-DK]
+  sv: [sv-SE]
+  "no": [nb-NO]   # P: Preview
+  fi: [fi-FI]
+  ro: [ro-RO]
+  hu: [hu-HU]     # P: Preview
+  el: [el-GR]
+hosting: hosted
+# Price: Speech-to-Text V2 "Recognition - Standard" 0.016 USD/min for 0-500k min/month (tiers
+# 0.01 / 0.008 / 0.004 above). Chirp 3 bills as a standard recognition model.
+price: {unit: per_minute, usd: 0.016, source: "https://cloud.google.com/speech-to-text/pricing", checked: 2026-11-10}
+timeouts: {connect_s: 10, final_after_speech_end_s: 5, batch_request_s: 30}

@@ -1,0 +1,11 @@
+# The local mock reached through the Pipecat path (adapters/pipecat_mock.py): calibrates the
+# Pipecat hop against mock-stream.yaml on the same mock server.
+mode: streaming
+adapter: pipecat_service
+service: asr_bench.adapters.pipecat_mock.MockPipecatSTTService
+url: ${MOCK_WS}
+init: {url: "${MOCK_WS}", sample_id: "{sample_id}", text: "{mock_text}", speech_end_s: "{speech_end_s}", forced: true}
+api_key_arg: null
+forced_endpoint: true
+hosting: local-mock
+price: {unit: free}

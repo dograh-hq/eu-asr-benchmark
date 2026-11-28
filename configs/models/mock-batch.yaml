@@ -1,0 +1,7 @@
+mode: batch
+adapter: openai_batch
+base_url: ${MOCK_HTTP}
+model: mock-whisper
+extra_headers: {X-Mock-Sample: "{sample_id}"}   # mock only: tells the mock which transcript to return
+hosting: local-mock
+price: {unit: free}
